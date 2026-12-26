@@ -1,0 +1,23 @@
+# Private machine overrides and credentials
+*.local
+*.local.*
+windows/local.json
+.env
+.env.*
+!.env.example
+auth.json
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+*.jsonl
+credentials/
+secrets/
+sessions/
+cache/
+backups/
+

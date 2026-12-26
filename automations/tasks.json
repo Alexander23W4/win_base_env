@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Shanghai",
+  "tasks": [
+    {
+      "id": "ai-industry-weekly",
+      "name": "AI 行业研究周报",
+      "source_status": "active",
+      "schedule": {
+        "rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=8;BYMINUTE=0",
+        "timing_mode": "flexible_schedule"
+      },
+      "delivery": "designated conversation",
+      "prompt": "Search the web and review official blogs, news, research and announcements published during the seven-day window ending at the time of this run (use Asia/Shanghai time). State exact start/end timestamps. Review NVIDIA Developer https://developer.nvidia.com/, Google Cloud https://cloud.google.com/blog, Anthropic https://www.anthropic.com/, and OpenAI https://openai.com/. Write a detailed Chinese briefing grouped by organization; for each key item provide title, verified publication date, changes, concrete technical/business details, significance, and direct official article URL. Prioritize major launches, releases and research; deduplicate. If none verified, say so. End with three biggest developments. Deliver the full briefing in the designated conversation."
+    },
+    {
+      "id": "anthropic-five-weekly",
+      "name": "Anthropic 五专题研究周报",
+      "source_status": "active",
+      "schedule": {
+        "rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=8,10,12,14,16;BYMINUTE=0",
+        "timing_mode": "exact_schedule"
+      },
+      "topics": {
+        "08:00": "News",
+        "10:00": "Frontier Red Team",
+        "12:00": "Alignment",
+        "14:00": "Interpretability",
+        "16:00": "Engineering"
+      },
+      "delivery": "same designated conversation; one separate message per slot",
+      "prompt": "按计划触发时刻选择唯一栏目；如延迟使用计划时刻，无法读取时结合本周栏目完成状态。统一时间窗为上周一08:00到本周一08:00（Asia/Shanghai）。News: https://www.anthropic.com/news；Frontier Red Team 和 Alignment: https://www.anthropic.com/research；Interpretability: https://www.anthropic.com/research/team/interpretability；Engineering: https://www.anthropic.com/engineering。逐篇核实发布日期、官方论文/报告/附录，仅收录新增或实质更新并去重。独立输出本栏目中文简报，标注栏目、起止时间、英文原题/中文标题、发布日期、背景、技术/业务细节、研究方法、实验设计、发现和定量结果（如有）、意义、局限及后续关注、官方直链。区分事实和分析；无新增也独立交付。每次仅一个栏目，不合并。"
+    },
+    {
+      "id": "windows-maintenance-weekly",
+      "name": "Windows C 盘安全清理",
+      "source_status": "active on source host",
+      "restore_status": "disabled until target device is independently approved",
+      "schedule": {
+        "rrule": "FREQ=WEEKLY;BYDAY=MO;BYHOUR=9;BYMINUTE=0",
+        "timing_mode": "flexible_schedule"
+      },
+      "delivery": "designated conversation",
+      "prompt": "先验证本地 Windows 设备、账号、用户目录和白名单与私有 local.json 完全一致；未批准、离线、只可用云端或无法验证则停止并报告。经重新授权后，先读取批准的 Windows Storage Governance Kit 的 SKILL.md、safety-model.md、runbook.md 并按其安全流程运行，然后检查用户批准的逐项清单。先测 C 盘可用空间，估计每项规模，按安全且预计收益高优先动态排序。禁止扩大范围、自动提权、终止应用、卸载或改变授权。每项都解析绝对路径、核验白名单和重解析点、跳过锁定/活动文件。优先官方工具。最后复测空间，在原指定对话记录日期、实际完成/部分完成/未执行、身份验证、各项数量/体积/耗时/排序/原因、前后可用空间、完整清单和下次优化；新增项目只能建议，不能执行。未验证置顶功能不得声称置顶。",
+      "candidate_items": [
+        "User temp: regular files older than 7 days",
+        "Windows temp: regular files older than 7 days, authorized access only",
+        "Windows Update cleanup: official dedicated UI only; never delete service directories manually",
+        "Delivery Optimization: official dedicated cleanup only",
+        "Regenerable NVIDIA/DirectX shader caches: app closed",
+        "Chrome/Edge Cache, Code Cache and GPUCache only, browsers closed; preserve all profiles and user data",
+        "Confirmed obsolete Electron updater installers only, app closed and no pending update",
+        "pip/npm download/build caches via safe official commands; preserve installations and projects",
+        "Confirmed CrashDumps/WER regular dumps older than 30 days",
+        "Explicitly approved private download root only; full deletion is NOT preapproved on a new machine; verify precise path and never remove root, links or unrelated Downloads"
+      ],
+      "disallowed": [
+        "Windows Installer, WinSxS, WindowsApps, system components",
+        "Program Files uninstall without separate authorization",
+        "Entire AppData/ProgramData or browser profiles",
+        "Projects, credentials, history, cookies, recycle bin, unrelated Downloads"
+      ]
+    }
+  ],
+  "passive_trigger_example": {
+    "enabled": false,
+    "trigger_type": "condition_watch or supported webhook",
+    "event": "select only a verified supported event",
+    "scope": "explicit connector and filter required",
+    "action": "report verified change; no destructive operation"
+  }
+}
+

@@ -1,0 +1,10 @@
+# Source manually from your own Bash profile after setting WIN_BASE_ENV_ROOT.
+# Do not commit private profile contents or credentials.
+winbase_research() {
+  if [ -z "${WIN_BASE_ENV_ROOT:-}" ]; then
+    printf '%s\n' 'Set WIN_BASE_ENV_ROOT to the local repository directory.'
+    return 1
+  fi
+  powershell.exe -NoProfile -File "$WIN_BASE_ENV_ROOT/scripts/desktop-tools.ps1" research "$@"
+}
+

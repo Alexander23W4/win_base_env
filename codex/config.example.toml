@@ -1,0 +1,8 @@
+# Portable baseline; manually merge supported keys into existing config.
+# Verified on source Windows Codex environment. Availability may change.
+model_reasoning_effort = "high"
+
+# Leave model selection, platform-generated features, permissions/sandbox,
+# plugins, MCP servers and account-dependent settings to the target host.
+# Never copy auth.json, .env, session stores or raw application state.
+

@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "language": "zh-CN",
+  "technical_terms": "retain English terminology",
+  "technical_background": [
+    "Digital front-end design",
+    "RISC-V and SoC",
+    "AI accelerator architectures (GPU, TPU, Trainium)",
+    "AI training/inference infrastructure",
+    "Windows/Linux development, Git, Bash and PowerShell"
+  ],
+  "research_interests": [
+    "NVIDIA",
+    "Google Cloud",
+    "Anthropic",
+    "OpenAI",
+    "AI safety, alignment and interpretability",
+    "AI engineering"
+  ],
+  "market_research": {
+    "focus": [
+      "SOXX",
+      "QQQ",
+      "US semiconductor and technology companies"
+    ],
+    "metrics": [
+      "TTM P/E",
+      "Forward P/E"
+    ],
+    "historical_reference_date": "2025-04-07",
+    "note": "Historical reference only; verify valuation dates and never assume current quotes."
+  },
+  "scope": "Owner-confirmed preferences only; exclude other shared-account users."
+}
+

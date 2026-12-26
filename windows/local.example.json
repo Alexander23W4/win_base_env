@@ -1,0 +1,19 @@
+{
+  "device": {
+    "approved_windows_user": "",
+    "approved_user_profile": "",
+    "approved_host": ""
+  },
+  "paths": {
+    "storage_kit_skill": "",
+    "approved_download_root": "",
+    "vmware_exe": "",
+    "vmx": ""
+  },
+  "maintenance": {
+    "authorized": false,
+    "approved_items": [],
+    "require_explicit_new_device_approval": true
+  }
+}
+

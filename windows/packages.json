@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "observed_windows": {
+    "build": "22631",
+    "release": "23H2",
+    "note": "Registry product name was legacy; Windows 11 build family. Full hardware inventory not collected."
+  },
+  "base_install_plan": [
+    {
+      "name": "Git",
+      "winget_id": "Git.Git",
+      "observed": "2.52.0"
+    },
+    {
+      "name": "GitHub CLI",
+      "winget_id": "GitHub.cli",
+      "observed": "2.86.0"
+    },
+    {
+      "name": "PowerShell",
+      "winget_id": "Microsoft.PowerShell",
+      "observed": "7.x (runtime only; standalone unverified)"
+    },
+    {
+      "name": "Python",
+      "winget_id": "Python.Python.3.14",
+      "observed": "3.14.0"
+    },
+    {
+      "name": "Node.js LTS",
+      "winget_id": "OpenJS.NodeJS.LTS",
+      "observed": "22.x"
+    },
+    {
+      "name": "7-Zip",
+      "winget_id": "7zip.7zip",
+      "observed": "24.09"
+    },
+    {
+      "name": "Visual Studio Code",
+      "winget_id": "Microsoft.VisualStudioCode",
+      "observed": "command present; version unverified"
+    }
+  ],
+  "optional_review": [
+    {
+      "name": "Google Chrome",
+      "observed": "installed"
+    },
+    {
+      "name": "Microsoft Edge",
+      "observed": "installed"
+    },
+    {
+      "name": "WSL",
+      "observed": "wsl.exe present; distributions unverified"
+    },
+    {
+      "name": "VMware Workstation",
+      "observed": "17.6.4"
+    },
+    {
+      "name": "ChatGPT / Codex",
+      "observed": "desktop application; install via official channel"
+    },
+    {
+      "name": "Windows storage governance kit",
+      "observed": "local kit present; obtain from trusted source and review"
+    }
+  ],
+  "note": "IDs are proposed WinGet identifiers; verify catalog matches at install time. Observed versions are evidence, not pinned install requirements. No exhaustive app inventory is published."
+}
+
