@@ -13,6 +13,16 @@ This repository defines a portable Windows + Codex/ChatGPT base environment. Tre
 - Give an actionable plan for multi-stage work, meaningful progress, then an honest completion report including failures, skipped steps, decisions and validation.
 - For automation reports, deliver results in the designated conversation (when supported); do not claim completion or pinning without verification.
 
+## AQANCERL 计划（筹划中）
+
+用户熟悉一生一芯（YSYX）的 NPC 和 AM，希望在现有 `ysyx_26040135` CPU 上逐项实践前沿架构技术，通过读代码理解实现，用实测数据评价效果。
+
+1. 启动后，从桌面上的《Computer Architecture: A Quantitative Approach》第 2 章（Memory）开始，按书中顺序每次列出 10 个候选，等用户选定一项再在 NPC 上实现。
+2. 搭建可复用的 CI，每轮跑功能和性能测试，失败就修复并重跑直到通过。通常以功能正确为验收标准，性能数据由用户评估，Codex 也可在总结中分析。
+3. 测试通过后，在当前对话和项目仓库的文件里都总结本轮修改，标出关键代码位置并解释实现原理。随后立即按书中顺序列出下一批 10 个候选，等待用户选择。
+
+每次用户确定调整计划时，Codex 都要在同一轮同步更新 `win_base_env/AGENTS.md` 的本节，方便换账号后继续执行。
+
 ## Safeguards
 
 - Start with read-only inspection. For host maintenance, independently verify target OS, local account and approved absolute root against the **local private** configuration. If confirmation fails, device is offline, or only a cloud machine is available, stop.

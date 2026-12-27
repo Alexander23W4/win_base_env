@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added the AQANCERL learning workflow and its update rule to AGENTS.md for account migration.
+
 ## 0.1.0 — 2026-12-26
 
 - Initial public, sanitized Windows + Codex portable configuration.
