@@ -9,10 +9,17 @@
 7. Passive/condition-based tasks: no owner-confirmed active passive trigger was verified. Use the disabled example only after selecting supported trigger and scope through the platform.
 8. Dots, memory, analytics settings, exact UI preferences and custom instructions could not be reliably attributed/exported here; review and restore manually only after explicit confirmation. Do not transfer other shared-account users' settings.
 
+## AQANCERL 项目偏好
+
+换账号后，把 [AQANCERL 计划](../AGENTS.md#aqancerl-计划) 一节放进对应项目的指令。共用账号时把它限定在该项目。首次接续先核对 `master` 的最新 SHA、`.github/workflows/npc.yml` 和 `run-four.sh`，再查上轮总结及已选架构。迁移时只读核对，等用户指定下一步。
+
+Codex 输入框偏好为关闭 **Show predictions**。在目标设备上手动核对开关。
+
 ## Verification
 
 - New account works independently and uses the expected language/technical depth.
 - Agent instructions are present in project/global scope as intended.
+- Ask which paths can be edited in AQANCERL and what triggers regression. Confirm the answer covers `npc/`, the `@@` suffix and manual-only updates to `win_base_env`.
 - All authorized connections work with least privilege.
 - Scheduling has the intended local time and destination; no duplicate tasks.
 - Host maintenance task remains unarmed until the new machine's owner validates and approves each path.

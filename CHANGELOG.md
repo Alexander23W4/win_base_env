@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Added the AQANCERL learning workflow and its update rule to AGENTS.md for account migration.
+- Updated AQANCERL migration instructions with the NPC editing boundary, per-commit CI checks, baseline comparisons and manual-only updates to this repository.
+- Recorded the project scope and composer preference for account recovery and refreshed the Codex reasoning effort template.
 
 ## 0.1.0 — 2026-12-26
 

@@ -5,6 +5,7 @@
   "technical_background": [
     "Digital front-end design",
     "RISC-V and SoC",
+    "YSYX NPC and AM, CPU microarchitecture experiments",
     "AI accelerator architectures (GPU, TPU, Trainium)",
     "AI training/inference infrastructure",
     "Windows/Linux development, Git, Bash and PowerShell"
@@ -29,6 +30,9 @@
     ],
     "historical_reference_date": "2025-04-07",
     "note": "Historical reference only; verify valuation dates and never assume current quotes."
+  },
+  "project_instructions": {
+    "aqancerl": "../AGENTS.md#aqancerl-计划"
   },
   "scope": "Owner-confirmed preferences only; exclude other shared-account users."
 }

@@ -13,15 +13,17 @@ This repository defines a portable Windows + Codex/ChatGPT base environment. Tre
 - Give an actionable plan for multi-stage work, meaningful progress, then an honest completion report including failures, skipped steps, decisions and validation.
 - For automation reports, deliver results in the designated conversation (when supported); do not claim completion or pinning without verification.
 
-## AQANCERL 计划（筹划中）
+## AQANCERL 计划
 
-用户熟悉一生一芯（YSYX）的 NPC 和 AM，希望在现有 `ysyx_26040135` CPU 上逐项实践前沿架构技术，通过读代码理解实现，用实测数据评价效果。
+仅在用户明确讨论 AQANCERL 或操作 `aqancerl` 仓库时适用。用户熟悉一生一芯的 NPC 和 AM，希望通过阅读实现和对比实测数据学习 CPU 架构。
 
-1. 启动后，从桌面上的《Computer Architecture: A Quantitative Approach》第 2 章（Memory）开始，按书中顺序每次列出 10 个候选，等用户选定一项再在 NPC 上实现。
-2. 搭建可复用的 CI，每轮跑功能和性能测试，失败就修复并重跑直到通过。通常以功能正确为验收标准，性能数据由用户评估，Codex 也可在总结中分析。
-3. 测试通过后，在当前对话和项目仓库的文件里都总结本轮修改，标出关键代码位置并解释实现原理。随后立即按书中顺序列出下一批 10 个候选，等待用户选择。
+1. 用户明确启动学习循环后，从《Computer Architecture: A Quantitative Approach》第 2 章（Memory）开始，按书中顺序每批列出 10 个候选，等用户选定一项再实现。
+2. 在 `aqancerl/master` 上记录基线 SHA，直接开发。可按需修改 `npc/` 内的 RTL、仿真、参考模型、构建脚本和文档。必须修改目录外文件时，先停下列出文件、原因和影响，等用户明确批准。
+3. Codex 每次提交的完整提交信息以 `@@` 结尾，逐次推送，按完整 SHA 跟踪 GitHub Actions。用户自己提交时可选择是否触发。读取失败日志，在允许范围内修复并重跑。日志缺失或任务跳过时说明验证缺口。
+4. 核对 Hello、CPU Tests、RISC-V Tests、MicroBench 四组回归。对照同一提交的综合、静态时序和 PPA 报告，在相同条件下比较基线。RT-Thread 由用户在本地 NVBoard 上运行。通常以功能正确为验收标准，性能取舍由用户判断。
+5. 通过后在对话和 `npc/` 内的文件中总结实现原理、关键代码位置、验证结果与基线差异，再列出下一批 10 项等待选择。
 
-每次用户确定调整计划时，Codex 都要在同一轮同步更新 `win_base_env/AGENTS.md` 的本节，方便换账号后继续执行。
+仅在用户明确要求更新 `win_base_env` 时手动同步。日常架构实验和计划调整不触发同步，也无需询问是否同步。
 
 ## Safeguards
 

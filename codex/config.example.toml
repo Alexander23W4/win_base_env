@@ -1,6 +1,6 @@
 # Portable baseline; manually merge supported keys into existing config.
 # Verified on source Windows Codex environment. Availability may change.
-model_reasoning_effort = "high"
+model_reasoning_effort = "xhigh"
 
 # Leave model selection, platform-generated features, permissions/sandbox,
 # plugins, MCP servers and account-dependent settings to the target host.
